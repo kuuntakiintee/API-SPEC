@@ -1,0 +1,4727 @@
+basePath: /api/v1/loan-management
+definitions:
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.CollateralContentType:
+    enum:
+    - TEXT
+    - TEXTAREA
+    - NUMBER
+    - DATE
+    - CHECKBOX_GROUP
+    - RADIO_GROUP
+    - DROPDOWN
+    - FILE
+    type: string
+    x-enum-varnames:
+    - CollateralContentTypeText
+    - CollateralContentTypeTextarea
+    - CollateralContentTypeNumber
+    - CollateralContentTypeDate
+    - CollateralContentTypeCheckboxGroup
+    - CollateralContentTypeRadioGroup
+    - CollateralContentTypeDropdown
+    - CollateralContentTypeFile
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.LoanApplicationStatus:
+    enum:
+    - DRAFT
+    - SUBMITTED
+    - REJECTED
+    - ACCOUNT_CREATED
+    type: string
+    x-enum-varnames:
+    - LoanApplicationStatusDraft
+    - LoanApplicationStatusSubmitted
+    - LoanApplicationStatusRejected
+    - LoanApplicationStatusAccountCreated
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.LoanInstallmentStatus:
+    enum:
+    - ACTIVE
+    - OVERDUE
+    - PAID
+    - UNPAID
+    - PAYMENT_ERROR
+    type: string
+    x-enum-varnames:
+    - LoanInstallmentStatusActive
+    - LoanInstallmentStatusOverdue
+    - LoanInstallmentStatusPaid
+    - LoanInstallmentStatusUnpaid
+    - LoanInstallmentStatusPaymentError
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_dto.CollateralContentAnswer:
+    properties:
+      answer: {}
+      id:
+        type: string
+      isRequired:
+        type: boolean
+      isShowRkp:
+        type: boolean
+      label:
+        type: string
+      option:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_dto.CollateralContentOption'
+        type: array
+      placeholder:
+        type: string
+      type:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.CollateralContentType'
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_dto.CollateralContentOption:
+    properties:
+      label:
+        type: string
+      value:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.AmountConfiguration:
+    properties:
+      amountFixed:
+        type: number
+      amountMaximum:
+        type: number
+      amountMinimum:
+        type: number
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.BorrowerInfo:
+    properties:
+      address:
+        type: string
+      email:
+        type: string
+      gender:
+        type: string
+      identityFilePath:
+        type: string
+      maritalStatus:
+        type: string
+      name:
+        type: string
+      occupationName:
+        type: string
+      selfieFilePath:
+        type: string
+      sourceOfFund:
+        type: string
+      spouse:
+        type: string
+      taxIdentificationNumber:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanGracePeriodConfiguration:
+    properties:
+      gracePeriodType:
+        type: string
+      gracePeriodValue:
+        type: integer
+      overdueGracePeriodUnit:
+        type: string
+      overdueGracePeriodValue:
+        type: integer
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanInsurance:
+    properties:
+      expiryDate:
+        type: string
+      insuranceProvider:
+        type: string
+      insuranceProviderCode:
+        type: string
+      insuranceType:
+        type: string
+      insuranceTypeCode:
+        type: string
+      note:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanInterestConfiguration:
+    properties:
+      interestCalculationMethod:
+        type: string
+      interestDayInYearSystem:
+        type: string
+      interestRateChargePeriod:
+        type: string
+      interestRateValue:
+        type: number
+      interestSource:
+        type: string
+      interestType:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanOjkSandi:
+    additionalProperties: {}
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanOverduePenaltyConfiguration
+  : properties:
+      isIgnoreGracePeriod:
+        type: boolean
+      overduePenaltyAmount:
+        type: number
+      overduePenaltyImplementationType:
+        type: string
+      overduePenaltyType:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanRepaymentConfiguration:
+    properties:
+      repaymentDueDate:
+        type: integer
+      repaymentHolidayHandlingType:
+        type: string
+      repaymentIsRoundingRemainderIntoLastRepayments:
+        type: boolean
+      repaymentMethod:
+        type: string
+      repaymentNumberOfInstallment:
+        items:
+          type: integer
+        type: array
+      repaymentPeriodicityUnit:
+        type: string
+      repaymentPeriodicityValue:
+        type: integer
+      repaymentRoundingType:
+        type: string
+      repaymentShortMonthHandlingType:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.AuthLoanAccountRequest:
+    properties:
+      action:
+        enum:
+        - A
+        - R
+        type: string
+      loanAccountId:
+        type: string
+      reason:
+        maxLength: 200
+        type: string
+    required:
+    - action
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.AuthMasterLoanProductRequest:
+    properties:
+      action:
+        enum:
+        - A
+        - R
+        type: string
+      reason:
+        maxLength: 200
+        type: string
+      traceId:
+        type: string
+    required:
+    - action
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.CancelRepaymentListRequest:
+    properties:
+      loanPayments:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.CancelRepaymentRequest'
+        minItems: 1
+        type: array
+    required:
+    - loanPayments
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.CancelRepaymentRequest:
+    properties:
+      accNo:
+        type: string
+      loanInstallmentIds:
+        items:
+          type: string
+        minItems: 1
+        type: array
+    required:
+    - loanInstallmentIds
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.ChangeDocumentTemplateStatusRequest
+  : properties:
+      id:
+        type: integer
+      status:
+        enum:
+        - A
+        - I
+        type: string
+    required:
+    - id
+    - status
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.DownloadGeneratedAgreementContractRequest
+  : properties:
+      loanAccountId:
+        type: string
+    required:
+    - loanAccountId
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.FillCollateralInfoRequest:
+    properties:
+      code:
+        type: string
+      contents:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_dto.CollateralContentAnswer'
+        type: array
+      isActive:
+        type: boolean
+      isLiquidation:
+        type: boolean
+      isPariPassu:
+        type: boolean
+      name:
+        maxLength: 255
+        type: string
+      notaryId:
+        type: integer
+    required:
+    - code
+    - contents
+    - name
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.GenerateAgreementContractRequest
+  : properties:
+      agreementContractNo:
+        type: string
+      approverFullName:
+        type: string
+      approverPosition:
+        type: string
+      approverPowerOfAttorneyNo:
+        type: string
+      loanAccountId:
+        type: string
+      templateId:
+        type: integer
+    required:
+    - loanAccountId
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.InitCollateralRequest:
+    properties:
+      code:
+        maxLength: 36
+        type: string
+      name:
+        maxLength: 255
+        type: string
+      templateId:
+        type: string
+    required:
+    - code
+    - name
+    - templateId
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.LoanPaymentRequest:
+    properties:
+      accNo:
+        type: string
+      loanInstallmentIds:
+        items:
+          type: string
+        minItems: 1
+        type: array
+    required:
+    - loanInstallmentIds
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.PaymentLoanInstallmentRequest:
+    properties:
+      loanPayments:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.LoanPaymentRequest'
+        minItems: 1
+        type: array
+    required:
+    - loanPayments
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.PerformLoanSimulationRequest:
+    properties:
+      activationDate:
+        type: string
+      daysInYear:
+        type: string
+      fees:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request_dto.Fee'
+        type: array
+      gracePeriodType:
+        type: string
+      gracePeriodUnit:
+        type: string
+      gracePeriodValue:
+        type: integer
+      interestCalculationMethod:
+        type: string
+      interestRate:
+        type: number
+      interestRateChargePeriod:
+        type: string
+      interestSource:
+        type: string
+      interestType:
+        type: string
+      loanAmount:
+        type: number
+      numberOfInstallment:
+        type: integer
+      productType:
+        type: string
+      repaymentDueDate:
+        type: integer
+      repaymentHolidayHandlingType:
+        type: string
+      repaymentMethod:
+        type: string
+      repaymentPeriodicityUnit:
+        type: string
+      repaymentPeriodicityValue:
+        type: string
+      repaymentRoundingType:
+        type: string
+      roundPrincipalRemainderIntoLastRepayment:
+        type: boolean
+      shortMonthHandling:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveCollateralTemplateRequest:
+    properties:
+      contents:
+        type: string
+      estimatedValue:
+        maxLength: 255
+        type: string
+      id:
+        type: string
+      name:
+        maxLength: 255
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveInsuranceMappingListRequest:
+    properties:
+      entries:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveInsuranceMappingRequest'
+        minItems: 1
+        type: array
+    required:
+    - entries
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveInsuranceMappingRequest:
+    properties:
+      collateralCode:
+        type: string
+      expiryDate:
+        type: string
+      insuranceName:
+        type: string
+      loanId:
+        type: string
+    required:
+    - expiryDate
+    - insuranceName
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveLoanApplicationCollateralFileRequest
+  : properties:
+      file:
+        $ref: '#/definitions/multipart.FileHeader'
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveLoanApplicationCollateralRequest
+  : properties:
+      entries:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.collateralCalculation'
+        minItems: 1
+        type: array
+    required:
+    - entries
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveLoanApplicationRequest:
+    properties:
+      accountOfficerId:
+        type: string
+      accountOfficerName:
+        type: string
+      amount:
+        type: number
+      analystOfficerId:
+        type: string
+      analystOfficerName:
+        type: string
+      cifNumber:
+        type: string
+      collectionOfficerId:
+        type: string
+      collectionOfficerName:
+        type: string
+      debitAccountNumber:
+        type: string
+      disbursementAccountNumber:
+        type: string
+      fees:
+        type: object
+      guarantorList:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.applicationGuarantor'
+        type: array
+      installment:
+        type: integer
+      insurances:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanInsurance'
+        type: array
+      loanApplicationId:
+        type: string
+      loanPurpose:
+        type: string
+      ojkSandi:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanOjkSandi'
+      productId:
+        type: string
+      remark:
+        type: string
+      source:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveLoanGuarantorRequest:
+    properties:
+      address:
+        type: string
+      city:
+        maxLength: 100
+        type: string
+      district:
+        maxLength: 100
+        type: string
+      dob:
+        type: string
+      identityExpiry:
+        type: string
+      identityNumber:
+        maxLength: 50
+        type: string
+      identityType:
+        maxLength: 10
+        type: string
+      isUpdate:
+        type: boolean
+      mobileNo:
+        maxLength: 30
+        type: string
+      name:
+        maxLength: 100
+        type: string
+      pob:
+        maxLength: 100
+        type: string
+      position:
+        maxLength: 100
+        type: string
+      postalCode:
+        maxLength: 10
+        type: string
+      profession:
+        maxLength: 100
+        type: string
+      telephoneNo:
+        maxLength: 30
+        type: string
+    required:
+    - address
+    - city
+    - district
+    - dob
+    - identityNumber
+    - identityType
+    - mobileNo
+    - name
+    - pob
+    - position
+    - postalCode
+    - profession
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveMasterLoanProductRequest:
+    properties:
+      amountFixed:
+        type: number
+      amountMaximum:
+        type: number
+      amountMinimum:
+        type: number
+      backgroundColor:
+        type: object
+      category:
+        maxLength: 30
+        type: string
+      collateralTemplates:
+        items:
+          type: integer
+        type: array
+      description:
+        maxLength: 255
+        type: string
+      fees:
+        type: object
+      gracePeriodType:
+        maxLength: 25
+        type: string
+      gracePeriodValue:
+        type: integer
+      id:
+        type: string
+      interestCalculationMethod:
+        maxLength: 45
+        type: string
+      interestDayInYearSystem:
+        maxLength: 15
+        type: string
+      interestRateChargePeriod:
+        maxLength: 5
+        type: string
+      interestRateValue:
+        type: number
+      interestSource:
+        maxLength: 5
+        type: string
+      interestType:
+        maxLength: 15
+        type: string
+      isIgnoreGracePeriod:
+        type: boolean
+      isNeedEmaterai:
+        type: boolean
+      isNeedSignByApprover:
+        type: boolean
+      isNeedSignBySpouse:
+        type: boolean
+      isNeedVerificationCode:
+        type: boolean
+      isNeedVerificationSelfie:
+        type: boolean
+      isUsedFastApprovalFlow:
+        type: boolean
+      name:
+        maxLength: 255
+        type: string
+      overdueGracePeriodUnit:
+        maxLength: 5
+        type: string
+      overdueGracePeriodValue:
+        type: integer
+      overduePenaltyAmount:
+        type: number
+      overduePenaltyImplementationType:
+        maxLength: 25
+        type: string
+      overduePenaltyType:
+        maxLength: 30
+        type: string
+      productId:
+        maxLength: 255
+        type: string
+      repaymentDueDate:
+        type: integer
+      repaymentHolidayHandlingType:
+        maxLength: 1
+        type: string
+      repaymentIsRoundingRemainderIntoLastRepayments:
+        type: boolean
+      repaymentMethod:
+        maxLength: 25
+        type: string
+      repaymentNumberOfInstallment:
+        type: object
+      repaymentPeriodicityUnit:
+        maxLength: 5
+        type: string
+      repaymentPeriodicityValue:
+        type: integer
+      repaymentRoundingType:
+        maxLength: 30
+        type: string
+      repaymentShortMonthHandlingType:
+        maxLength: 30
+        type: string
+      status:
+        maxLength: 10
+        type: string
+      trxTemplates:
+        items:
+          type: integer
+        type: array
+      type:
+        maxLength: 15
+        type: string
+    required:
+    - productId
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveNotaryRequest:
+    properties:
+      notaryCode:
+        maxLength: 10
+        type: string
+      notaryName:
+        maxLength: 100
+        type: string
+      notaryStatus:
+        type: boolean
+    required:
+    - notaryCode
+    - notaryName
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.applicationGuarantor:
+    properties:
+      bankRelation:
+        type: string
+      borrowerRelation:
+        type: string
+      guarantorId:
+        type: integer
+    required:
+    - bankRelation
+    - borrowerRelation
+    - guarantorId
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.collateralCalculation:
+    properties:
+      collateralCode:
+        type: string
+      percentage:
+        type: number
+    required:
+    - collateralCode
+    - percentage
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request_dto.Fee:
+    properties:
+      amount:
+        type: number
+      description:
+        type: string
+      implementationType:
+        type: string
+      name:
+        type: string
+      type:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.CancelRepaymentResponse:
+    properties:
+      message:
+        type: string
+      unprocessedList:
+        items:
+          type: string
+        type: array
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.DownloadAgreementContractResponse
+  : properties:
+      expiresAt:
+        type: string
+      fileName:
+        type: string
+      loanAccountId:
+        type: string
+      signedUrl:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.FillCollateralInfoResponse:
+    properties:
+      code:
+        type: string
+      contents:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_dto.CollateralContentAnswer'
+        type: array
+      createdAt:
+        type: string
+      id:
+        type: string
+      isActive:
+        type: boolean
+      isLiquidation:
+        type: boolean
+      isPariPassu:
+        type: boolean
+      marketValue:
+        type: number
+      name:
+        type: string
+      updatedAt:
+        type: string
+      value:
+        type: number
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.GetLoanAccountDetailResponse:
+    properties:
+      accountOfficerId:
+        type: string
+      accountOfficerName:
+        type: string
+      agreementGenerated:
+        type: boolean
+      amount:
+        type: number
+      amountConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.AmountConfiguration'
+      analystOfficerId:
+        type: string
+      analystOfficerName:
+        type: string
+      borrowerName:
+        type: string
+      cifNumber:
+        type: string
+      collateralTemplates:
+        items:
+          type: integer
+        type: array
+      collaterals:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.LoanAccountCollateralDetailResponse'
+        type: array
+      collectionOfficerId:
+        type: string
+      collectionOfficerName:
+        type: string
+      createdAt:
+        type: string
+      debitAccountNumber:
+        type: string
+      disbursementAccountNumber:
+        type: string
+      disbursementAmount:
+        type: number
+      facilityNumber:
+        type: string
+      fees:
+        items:
+          type: integer
+        type: array
+      gracePeriodConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanGracePeriodConfiguration'
+      id:
+        type: string
+      installment:
+        type: integer
+      institutionCode:
+        type: string
+      insurances:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanInsurance'
+        type: array
+      interestConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanInterestConfiguration'
+      interestRate:
+        type: number
+      kantorKasCode:
+        type: string
+      loanPurpose:
+        type: string
+      notaryId:
+        type: string
+      notaryName:
+        type: string
+      officeCode:
+        type: string
+      ojkSandi:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanOjkSandi'
+      overduePenaltyConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanOverduePenaltyConfiguration'
+      productCategory:
+        type: string
+      productDescription:
+        type: string
+      productId:
+        type: string
+      productName:
+        type: string
+      productType:
+        type: string
+      remark:
+        type: string
+      repaymentConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanRepaymentConfiguration'
+      signedAgreementFileName:
+        type: string
+      signedAgreementFilePath:
+        type: string
+      signedAgreementUploadedAt:
+        type: string
+      signedAgreementUploadedBy:
+        type: string
+      source:
+        type: string
+      status:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.LoanApplicationStatus'
+      trxTemplates:
+        items:
+          type: integer
+        type: array
+      updatedAt:
+        type: string
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.GetLoanApplicationDetailResponse
+  : properties:
+      accountOfficerId:
+        type: string
+      accountOfficerName:
+        type: string
+      amount:
+        type: number
+      amountConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.AmountConfiguration'
+      analystOfficerId:
+        type: string
+      analystOfficerName:
+        type: string
+      borrower_address:
+        type: string
+      borrower_email:
+        type: string
+      borrower_gender:
+        type: string
+      borrower_marital_status:
+        type: string
+      borrower_name:
+        type: string
+      borrower_occupation_name:
+        type: string
+      borrower_source_of_fund:
+        type: string
+      borrower_spouse:
+        type: string
+      borrower_tax_identification_number:
+        type: string
+      borrowerInfo:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.BorrowerInfo'
+      cifNumber:
+        type: string
+      collateralTemplates:
+        items:
+          type: integer
+        type: array
+      collaterals:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.LoanApplicationCollateralDetailResponse'
+        type: array
+      collectionOfficerId:
+        type: string
+      collectionOfficerName:
+        type: string
+      createdAt:
+        type: string
+      debitAccountNumber:
+        type: string
+      disbursementAccountNumber:
+        type: string
+      disbursementAmount:
+        type: number
+      fees:
+        items:
+          type: integer
+        type: array
+      gracePeriodConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanGracePeriodConfiguration'
+      guarantors:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.detailedGuarantorListResponse'
+        type: array
+      id:
+        type: string
+      installment:
+        type: integer
+      institutionCode:
+        type: string
+      insurances:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanInsurance'
+        type: array
+      interestConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanInterestConfiguration'
+      interestRate:
+        type: number
+      kantorKasCode:
+        type: string
+      loanPurpose:
+        type: string
+      officeCode:
+        type: string
+      ojkSandi:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanOjkSandi'
+      overduePenaltyConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanOverduePenaltyConfiguration'
+      productCategory:
+        type: string
+      productDescription:
+        type: string
+      productId:
+        type: string
+      productName:
+        type: string
+      productType:
+        type: string
+      remark:
+        type: string
+      repaymentConfiguration:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanRepaymentConfiguration'
+      source:
+        type: string
+      status:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.LoanApplicationStatus'
+      trxTemplates:
+        items:
+          type: integer
+        type: array
+      updatedAt:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.GroupedLoanInstallmentResponse:
+    properties:
+      accountNumber:
+        type: string
+      balance:
+        type: number
+      borrowerName:
+        type: string
+      installments:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.LoanInstallmentItemResponse'
+        type: array
+      isDirty:
+        type: boolean
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.InitCollateralResponse:
+    properties:
+      code:
+        type: string
+      contents:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_dto.CollateralContentAnswer'
+        type: array
+      id:
+        type: string
+      isActive:
+        type: boolean
+      name:
+        type: string
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.LoanAccountCollateralDetailResponse
+  : properties:
+      contents:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_dto.CollateralContentAnswer'
+        type: array
+      createdAt:
+        type: string
+      id:
+        type: string
+      loanId:
+        type: string
+      name:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.LoanApplicationCollateralDetailResponse
+  : properties:
+      contents:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_dto.CollateralContentAnswer'
+        type: array
+      createdAt:
+        type: string
+      id:
+        type: string
+      loanId:
+        type: string
+      name:
+        type: string
+      templateId:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.LoanInstallmentItemResponse:
+    properties:
+      dueAmount:
+        type: number
+      dueDate:
+        type: string
+      facilityNumber:
+        type: string
+      feeAmount:
+        type: number
+      id:
+        type: string
+      installment:
+        type: integer
+      interest:
+        type: number
+      penaltyAmount:
+        type: number
+      principal:
+        type: number
+      status:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.LoanInstallmentStatus'
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.PerformSimulationResponse:
+    properties:
+      insurancePremium:
+        type: string
+      simulationResults:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.PerformSimulationResult'
+        type: array
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.PerformSimulationResult:
+    properties:
+      due:
+        type: string
+      dueAmount:
+        type: string
+      fee:
+        type: string
+      installmentNumber:
+        type: string
+      interest:
+        type: string
+      interestAnnualPercentageRate:
+        type: string
+      numberOfDaysInMonth:
+        type: string
+      numberOfDaysInYear:
+        type: string
+      principal:
+        type: string
+      principalPlusInterest:
+        type: string
+      remainingPrincipal:
+        type: string
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveLoanApplicationCollateralFileResponse
+  : properties:
+      fileName:
+        type: string
+      filePath:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveLoanApplicationResponse:
+    properties:
+      accountOfficerId:
+        type: string
+      accountOfficerName:
+        type: string
+      amount:
+        type: number
+      analystOfficerId:
+        type: string
+      analystOfficerName:
+        type: string
+      cifNumber:
+        type: string
+      collectionOfficerId:
+        type: string
+      collectionOfficerName:
+        type: string
+      debitAccountNumber:
+        type: string
+      disbursementAccountNumber:
+        type: string
+      disbursementAmount:
+        type: number
+      id:
+        type: string
+      installment:
+        type: integer
+      institutionCode:
+        type: string
+      insurances:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanInsurance'
+        type: array
+      loanPurpose:
+        type: string
+      ojkSandi:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_entity.LoanOjkSandi'
+      productId:
+        type: string
+      remark:
+        type: string
+      source:
+        type: string
+      status:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.LoanApplicationStatus'
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveLoanGuarantorResponse:
+    properties:
+      address:
+        type: string
+      city:
+        type: string
+      district:
+        type: string
+      dob:
+        type: string
+      id:
+        type: integer
+      identityExpiry:
+        type: string
+      identityNumber:
+        type: string
+      identityType:
+        type: string
+      mobileNo:
+        type: string
+      name:
+        type: string
+      pob:
+        type: string
+      position:
+        type: string
+      postalCode:
+        type: string
+      profession:
+        type: string
+      telephoneNo:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveMasterLoanProductResponse:
+    properties:
+      amountFixed:
+        type: number
+      amountMaximum:
+        type: number
+      amountMinimum:
+        type: number
+      backgroundColor:
+        type: object
+      category:
+        type: string
+      channelingPartnerId:
+        type: string
+      collateralTemplates:
+        type: object
+      description:
+        type: string
+      fees:
+        type: object
+      gracePeriodType:
+        type: string
+      gracePeriodValue:
+        type: integer
+      interestCalculationMethod:
+        type: string
+      interestDayInYearSystem:
+        type: string
+      interestRateChargePeriod:
+        type: string
+      interestRateValue:
+        type: number
+      interestSource:
+        type: string
+      interestType:
+        type: string
+      isIgnoreGracePeriod:
+        type: boolean
+      isNeedEmaterai:
+        type: boolean
+      isNeedSignByApprover:
+        type: boolean
+      isNeedSignBySpouse:
+        type: boolean
+      isNeedVerificationCode:
+        type: boolean
+      isNeedVerificationSelfie:
+        type: boolean
+      isUsedFastApprovalFlow:
+        type: boolean
+      masterQuestionnaireId:
+        type: string
+      name:
+        type: string
+      overdueGracePeriodUnit:
+        type: string
+      overdueGracePeriodValue:
+        type: integer
+      overduePenaltyAmount:
+        type: number
+      overduePenaltyImplementationType:
+        type: string
+      overduePenaltyType:
+        type: string
+      partnerId:
+        type: string
+      productId:
+        type: string
+      repaymentDueDate:
+        type: integer
+      repaymentHolidayHandlingType:
+        type: string
+      repaymentIsRoundingRemainderIntoLastRepayments:
+        type: boolean
+      repaymentMethod:
+        type: string
+      repaymentNumberOfInstallment:
+        type: object
+      repaymentPeriodicityUnit:
+        type: string
+      repaymentPeriodicityValue:
+        type: integer
+      repaymentRoundingType:
+        type: string
+      repaymentShortMonthHandlingType:
+        type: string
+      status:
+        type: string
+      trxTemplates:
+        type: object
+      type:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveNotaryResponse:
+    properties:
+      notaryCode:
+        type: string
+      notaryId:
+        type: integer
+      notaryName:
+        type: string
+      notaryStatus:
+        type: boolean
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchAuthMasterLoanProductResponse
+  : properties:
+      createdAt:
+        type: string
+      createdBy:
+        type: string
+      display:
+        type: string
+      pkValue:
+        type: string
+      traceId:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchCollateralResponse:
+    properties:
+      code:
+        type: string
+      contents:
+        items:
+          type: integer
+        type: array
+      id:
+        type: string
+      isActive:
+        type: boolean
+      isLiquidation:
+        type: boolean
+      isPariPassu:
+        type: boolean
+      name:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchDocumentTemplateResponse:
+    properties:
+      fileName:
+        type: string
+      id:
+        type: integer
+      label:
+        type: string
+      status:
+        type: string
+      templateType:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchJournalParamResponse:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchLoanAccountResponse:
+    properties:
+      agreementGenerated:
+        type: boolean
+      amount:
+        type: number
+      borrowerName:
+        type: string
+      cifNumber:
+        type: string
+      createdAt:
+        type: string
+      facilityNumber:
+        type: string
+      id:
+        type: string
+      installment:
+        type: integer
+      interestRate:
+        type: number
+      productName:
+        type: string
+      productType:
+        type: string
+      status:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.LoanApplicationStatus'
+      updatedAt:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchLoanApplicationResponse:
+    properties:
+      amount:
+        type: number
+      borrowerName:
+        type: string
+      cifNumber:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: string
+      installment:
+        type: integer
+      interestRate:
+        type: number
+      productName:
+        type: string
+      productType:
+        type: string
+      status:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.LoanApplicationStatus'
+      updatedAt:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchLoanGuarantorResponse:
+    properties:
+      id:
+        type: integer
+      identityNumber:
+        type: string
+      identityType:
+        type: string
+      name:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchLoanInstallmentResponse:
+    properties:
+      createdAt:
+        type: string
+      debitAccountNumber:
+        type: string
+      dueAmount:
+        type: number
+      facilityNumber:
+        type: string
+      feeAmount:
+        type: number
+      id:
+        type: string
+      installment:
+        type: integer
+      kantorKasCode:
+        type: string
+      loanAccountId:
+        type: string
+      officeCode:
+        type: string
+      penaltyAmount:
+        type: number
+      principalBalance:
+        type: number
+      status:
+        $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_constants.LoanInstallmentStatus'
+      updatedAt:
+        type: string
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchMasterLoanProductResponse
+  : properties:
+      category:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      productId:
+        type: string
+      type:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchNotaryResponse:
+    properties:
+      notaryCode:
+        type: string
+      notaryId:
+        type: integer
+      notaryName:
+        type: string
+      notaryStatus:
+        type: boolean
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectAuthMasterLoanProductResponse
+  : properties:
+      amountFixed:
+        type: number
+      amountMaximum:
+        type: number
+      amountMinimum:
+        type: number
+      backgroundColor:
+        type: object
+      category:
+        type: string
+      channelingPartnerId:
+        type: string
+      collateralTemplates:
+        type: object
+      description:
+        type: string
+      diff:
+        additionalProperties: {}
+        type: object
+      fees:
+        type: object
+      gracePeriodType:
+        type: string
+      gracePeriodValue:
+        type: integer
+      id:
+        type: string
+      interestCalculationMethod:
+        type: string
+      interestDayInYearSystem:
+        type: string
+      interestRateChargePeriod:
+        type: string
+      interestRateValue:
+        type: number
+      interestSource:
+        type: string
+      interestType:
+        type: string
+      isIgnoreGracePeriod:
+        type: boolean
+      isNeedEmaterai:
+        type: boolean
+      isNeedSignByApprover:
+        type: boolean
+      isNeedSignBySpouse:
+        type: boolean
+      isNeedVerificationCode:
+        type: boolean
+      isNeedVerificationSelfie:
+        type: boolean
+      isUsedFastApprovalFlow:
+        type: boolean
+      masterQuestionnaireId:
+        type: string
+      name:
+        type: string
+      overdueGracePeriodUnit:
+        type: string
+      overdueGracePeriodValue:
+        type: integer
+      overduePenaltyAmount:
+        type: number
+      overduePenaltyImplementationType:
+        type: string
+      overduePenaltyType:
+        type: string
+      partnerId:
+        type: string
+      productId:
+        type: string
+      repaymentDueDate:
+        type: integer
+      repaymentHolidayHandlingType:
+        type: string
+      repaymentIsRoundingRemainderIntoLastRepayments:
+        type: boolean
+      repaymentMethod:
+        type: string
+      repaymentNumberOfInstallment:
+        type: object
+      repaymentPeriodicityUnit:
+        type: string
+      repaymentPeriodicityValue:
+        type: integer
+      repaymentRoundingType:
+        type: string
+      repaymentShortMonthHandlingType:
+        type: string
+      status:
+        type: string
+      traceId:
+        type: string
+      trxTemplates:
+        type: object
+      type:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectCollateralResponse:
+    properties:
+      code:
+        type: string
+      contents:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_internal_model_dto.CollateralContentAnswer'
+        type: array
+      createdAt:
+        type: string
+      id:
+        type: string
+      isActive:
+        type: boolean
+      isLiquidation:
+        type: boolean
+      isPariPassu:
+        type: boolean
+      marketValue:
+        type: number
+      name:
+        type: string
+      notaryCode:
+        type: string
+      notaryId:
+        type: integer
+      notaryName:
+        type: string
+      notaryStatus:
+        type: boolean
+      updatedAt:
+        type: string
+      value:
+        type: number
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectCollateralTemplateResponse
+  : properties:
+      contents:
+        items:
+          type: integer
+        type: array
+      estimatedValue:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      version:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectLoanGuarantorResponse:
+    properties:
+      address:
+        type: string
+      city:
+        type: string
+      district:
+        type: string
+      dob:
+        type: string
+      id:
+        type: integer
+      identityExpiry:
+        type: string
+      identityNumber:
+        type: string
+      identityType:
+        type: string
+      mobileNo:
+        type: string
+      name:
+        type: string
+      pob:
+        type: string
+      position:
+        type: string
+      postalCode:
+        type: string
+      profession:
+        type: string
+      telephoneNo:
+        type: string
+    type: object
+  ? gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectMasterLoanProductResponse
+  : properties:
+      amountFixed:
+        type: number
+      amountMaximum:
+        type: number
+      amountMinimum:
+        type: number
+      backgroundColor:
+        type: object
+      category:
+        type: string
+      channelingPartnerId:
+        type: string
+      collateralTemplates:
+        type: object
+      description:
+        type: string
+      fees:
+        type: object
+      gracePeriodType:
+        type: string
+      gracePeriodValue:
+        type: integer
+      id:
+        type: string
+      interestCalculationMethod:
+        type: string
+      interestDayInYearSystem:
+        type: string
+      interestRateChargePeriod:
+        type: string
+      interestRateValue:
+        type: number
+      interestSource:
+        type: string
+      interestType:
+        type: string
+      isIgnoreGracePeriod:
+        type: boolean
+      isNeedEmaterai:
+        type: boolean
+      isNeedSignByApprover:
+        type: boolean
+      isNeedSignBySpouse:
+        type: boolean
+      isNeedVerificationCode:
+        type: boolean
+      isNeedVerificationSelfie:
+        type: boolean
+      isUsedFastApprovalFlow:
+        type: boolean
+      masterQuestionnaireId:
+        type: string
+      name:
+        type: string
+      overdueGracePeriodUnit:
+        type: string
+      overdueGracePeriodValue:
+        type: integer
+      overduePenaltyAmount:
+        type: number
+      overduePenaltyImplementationType:
+        type: string
+      overduePenaltyType:
+        type: string
+      partnerId:
+        type: string
+      productId:
+        type: string
+      repaymentDueDate:
+        type: integer
+      repaymentHolidayHandlingType:
+        type: string
+      repaymentIsRoundingRemainderIntoLastRepayments:
+        type: boolean
+      repaymentMethod:
+        type: string
+      repaymentNumberOfInstallment:
+        type: object
+      repaymentPeriodicityUnit:
+        type: string
+      repaymentPeriodicityValue:
+        type: integer
+      repaymentRoundingType:
+        type: string
+      repaymentShortMonthHandlingType:
+        type: string
+      status:
+        type: string
+      trxTemplates:
+        type: object
+      type:
+        type: string
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectNotaryResponse:
+    properties:
+      notaryCode:
+        type: string
+      notaryId:
+        type: integer
+      notaryName:
+        type: string
+      notaryStatus:
+        type: boolean
+    type: object
+  gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.detailedGuarantorListResponse:
+    properties:
+      address:
+        type: string
+      bankRelation:
+        type: string
+      borrowerRelation:
+        type: string
+      city:
+        type: string
+      district:
+        type: string
+      dob:
+        type: string
+      id:
+        type: integer
+      identityExpiry:
+        type: string
+      identityNumber:
+        type: string
+      identityType:
+        type: string
+      mobileNo:
+        type: string
+      name:
+        type: string
+      pob:
+        type: string
+      position:
+        type: string
+      postalCode:
+        type: string
+      profession:
+        type: string
+      telephoneNo:
+        type: string
+    type: object
+  model.ErrorDetail:
+    properties:
+      field:
+        type: string
+      message:
+        type: string
+    type: object
+  model.ResponseHeader:
+    properties:
+      errorDetails:
+        items:
+          $ref: '#/definitions/model.ErrorDetail'
+        type: array
+      message:
+        type: string
+      messageCode:
+        type: string
+      responseCode:
+        type: integer
+      traceId:
+        type: string
+    type: object
+  model.RestBaseResponse:
+    properties:
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_GroupedLoanInstallmentResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.GroupedLoanInstallmentResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchAuthMasterLoanProductResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchAuthMasterLoanProductResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchCollateralResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchCollateralResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchDocumentTemplateResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchDocumentTemplateResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchJournalParamResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchJournalParamResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchLoanAccountResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchLoanAccountResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchLoanApplicationResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchLoanApplicationResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchLoanGuarantorResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchLoanGuarantorResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchLoanInstallmentResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchLoanInstallmentResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchMasterLoanProductResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchMasterLoanProductResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchNotaryResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SearchNotaryResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectLoanGuarantorResponse
+  : properties:
+      data:
+        items:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectLoanGuarantorResponse'
+        type: array
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_CancelRepaymentResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.CancelRepaymentResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_DownloadAgreementContractResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.DownloadAgreementContractResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_FillCollateralInfoResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.FillCollateralInfoResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_GetLoanAccountDetailResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.GetLoanAccountDetailResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_GetLoanApplicationDetailResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.GetLoanApplicationDetailResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_InitCollateralResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.InitCollateralResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_PerformSimulationResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.PerformSimulationResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveLoanApplicationCollateralFileResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveLoanApplicationCollateralFileResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveLoanApplicationResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveLoanApplicationResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveLoanGuarantorResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveLoanGuarantorResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveMasterLoanProductResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveMasterLoanProductResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveNotaryResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SaveNotaryResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectAuthMasterLoanProductResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectAuthMasterLoanProductResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectCollateralResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectCollateralResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectCollateralTemplateResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectCollateralTemplateResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectMasterLoanProductResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectMasterLoanProductResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  ? model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectNotaryResponse
+  : properties:
+      data:
+        allOf:
+        - $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response.SelectNotaryResponse'
+        x-order: "3"
+      header:
+        allOf:
+        - $ref: '#/definitions/model.ResponseHeader'
+        x-order: "1"
+      metadata:
+        additionalProperties: {}
+        type: object
+        x-order: "2"
+    type: object
+  multipart.FileHeader:
+    properties:
+      filename:
+        type: string
+      header:
+        $ref: '#/definitions/textproto.MIMEHeader'
+      size:
+        format: int64
+        type: integer
+    type: object
+  textproto.MIMEHeader:
+    additionalProperties:
+      items:
+        type: string
+      type: array
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: CBS Backend Services
+  title: Loan-Management API
+  version: "1.0"
+paths:
+  /document-templates/change-status:
+    post:
+      description: Change document template status
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.ChangeDocumentTemplateStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+          schema:
+            $ref: '#/definitions/model.RestBaseResponse'
+      tags:
+      - Document Template
+  /document-templates/search:
+    get:
+      description: Search document template master data
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: label
+        type: string
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      - in: query
+        name: status
+        type: string
+      - in: query
+        name: templateType
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchDocumentTemplateResponse'
+      tags:
+      - Document Template
+  /loan-management/active-installments:
+    get:
+      description: Get grouped active loan installments
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: '-'
+        type: string
+      - in: query
+        name: cif_number
+        type: string
+      - in: query
+        name: debit_account_number
+        type: string
+      - in: query
+        name: includeMultipleInstallments
+        type: boolean
+      - in: query
+        name: isAdmin
+        type: boolean
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      - in: query
+        name: product_name
+        type: string
+      - in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_GroupedLoanInstallmentResponse'
+      tags:
+      - Loan Installments Management
+    post:
+      description: Pay active loan installment
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.PaymentLoanInstallmentRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+          schema:
+            $ref: '#/definitions/model.RestBaseResponse'
+      tags:
+      - Loan Installments Management
+  /loan-management/cancel-repayment:
+    post:
+      description: 'Cancel installment repayment, *note: installments that may be
+        cancelled are the ones that were paid on the exact same day as cancellation
+        date"'
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.CancelRepaymentListRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_CancelRepaymentResponse'
+      tags:
+      - Loan Installments Management
+  /loan-management/collateral/fill-info:
+    post:
+      description: Complete a master collateral entry by filling additional information
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.FillCollateralInfoRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_FillCollateralInfoResponse'
+      tags:
+      - Collateral
+  /loan-management/collateral/init:
+    post:
+      description: Initiate a master collateral entry
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.InitCollateralRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_InitCollateralResponse'
+      tags:
+      - Collateral
+  /loan-management/collateral/search:
+    get:
+      description: Search for master collateral records
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: code
+        type: string
+      - in: query
+        name: isActive
+        type: boolean
+      - in: query
+        name: isLiquidation
+        type: boolean
+      - in: query
+        name: isPariPassu
+        type: boolean
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchCollateralResponse'
+      tags:
+      - Collateral
+  /loan-management/collateral/select/{code}:
+    get:
+      description: Get detail of a master collateral record
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: code
+        in: path
+        name: code
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectCollateralResponse'
+      tags:
+      - Collateral
+  /loan-management/installments:
+    get:
+      description: Search loan installments
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: '-'
+        type: string
+      - in: query
+        name: cif_number
+        type: string
+      - in: query
+        name: debit_account_number
+        type: string
+      - in: query
+        name: includeMultipleInstallments
+        type: boolean
+      - in: query
+        name: isAdmin
+        type: boolean
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      - in: query
+        name: product_name
+        type: string
+      - in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchLoanInstallmentResponse'
+      tags:
+      - Loan Installments Management
+  /loan-management/insurance-mapping/save:
+    post:
+      description: Create an insurance mapping record
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveInsuranceMappingListRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestBaseResponse'
+      tags:
+      - Insurance Mapping
+  /loan-management/journal-parameter:
+    get:
+      description: List loan journal parameters
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchJournalParamResponse'
+      tags:
+      - Loan Product Management
+  /loan-management/loan-accounts:
+    get:
+      description: Search loan accounts
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: cif_number
+        type: string
+      - in: query
+        name: isAdmin
+        type: boolean
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      - in: query
+        name: product_name
+        type: string
+      - collectionFormat: csv
+        in: query
+        items:
+          type: string
+        name: status
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchLoanAccountResponse'
+      tags:
+      - Loan Accounts Management
+  /loan-management/loan-accounts/{loanAccountId}:
+    get:
+      description: Get loan account detail by id
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: loanAccountId
+        in: path
+        name: loanAccountId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_GetLoanAccountDetailResponse'
+      tags:
+      - Loan Accounts Management
+  /loan-management/loan-accounts/{loanAccountId}/installments:
+    get:
+      description: Get loan account installments by loan account id
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: loanAccountId
+        in: path
+        name: loanAccountId
+        required: true
+        type: string
+      - in: query
+        name: '-'
+        type: string
+      - in: query
+        name: cif_number
+        type: string
+      - in: query
+        name: debit_account_number
+        type: string
+      - in: query
+        name: includeMultipleInstallments
+        type: boolean
+      - in: query
+        name: isAdmin
+        type: boolean
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      - in: query
+        name: product_name
+        type: string
+      - in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchLoanInstallmentResponse'
+      tags:
+      - Loan Accounts Management
+  /loan-management/loan-accounts/agreement-contract/download-signed:
+    post:
+      description: Download signed agreement contract
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.DownloadGeneratedAgreementContractRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_DownloadAgreementContractResponse'
+      tags:
+      - Loan Accounts Management
+  /loan-management/loan-accounts/agreement-contract/generate:
+    post:
+      description: Generate loan agreement contract
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.GenerateAgreementContractRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_DownloadAgreementContractResponse'
+      tags:
+      - Loan Accounts Management
+  /loan-management/loan-accounts/agreement-contract/upload-signed:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Upload signed agreement contract
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: loanAccountId
+        in: formData
+        name: loanAccountId
+        required: true
+        type: string
+      - description: file
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+          schema:
+            $ref: '#/definitions/model.RestBaseResponse'
+      tags:
+      - Loan Accounts Management
+  /loan-management/loan-accounts/auth:
+    post:
+      description: Authorize loan account
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.AuthLoanAccountRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+          schema:
+            $ref: '#/definitions/model.RestBaseResponse'
+      tags:
+      - Loan Accounts Management
+  /loan-management/loan-applications:
+    get:
+      description: Search loan applications
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: cif_number
+        type: string
+      - in: query
+        name: isAdmin
+        type: boolean
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      - in: query
+        name: product_name
+        type: string
+      - in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchLoanApplicationResponse'
+      tags:
+      - Loan Applications Management
+    post:
+      description: Save loan application
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveLoanApplicationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveLoanApplicationResponse'
+      tags:
+      - Loan Applications Management
+  /loan-management/loan-applications/{loanApplicationId}:
+    get:
+      description: Get loan application detail
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: loanApplicationId
+        in: path
+        name: loanApplicationId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_GetLoanApplicationDetailResponse'
+      tags:
+      - Loan Applications Management
+  /loan-management/loan-applications/{loanApplicationId}/collaterals:
+    post:
+      description: Save loan application collaterals
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: loanApplicationId
+        in: path
+        name: loanApplicationId
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveLoanApplicationCollateralRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+      tags:
+      - Loan Applications Management
+  /loan-management/loan-applications/{loanApplicationId}/collaterals/{collateralId}:
+    delete:
+      description: Delete loan application collateral
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: loanApplicationId
+        in: path
+        name: loanApplicationId
+        required: true
+        type: string
+      - description: collateralId
+        in: path
+        name: collateralId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+      tags:
+      - Loan Applications Management
+  /loan-management/loan-applications/{loanApplicationId}/collaterals/file:
+    post:
+      description: Upload loan application collateral file
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: loanApplicationId
+        in: path
+        name: loanApplicationId
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveLoanApplicationCollateralFileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveLoanApplicationCollateralFileResponse'
+      tags:
+      - Loan Applications Management
+  /loan-management/loan-applications/{loanApplicationId}/submit:
+    post:
+      description: Submit loan application
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: loanApplicationId
+        in: path
+        name: loanApplicationId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+      tags:
+      - Loan Applications Management
+  /loan-management/loan-guarantor/save:
+    post:
+      description: Create/Update a loan guarantor entry
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveLoanGuarantorRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveLoanGuarantorResponse'
+      tags:
+      - Loan Guarantor
+  /loan-management/loan-guarantor/search:
+    get:
+      description: Search for loan guarantor records
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: identityNumber
+        type: string
+      - in: query
+        name: identityType
+        type: string
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchLoanGuarantorResponse'
+      tags:
+      - Loan Guarantor
+  /loan-management/loan-guarantor/select/{id}:
+    get:
+      description: Select for loan guarantor records
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectLoanGuarantorResponse'
+      tags:
+      - Loan Guarantor
+  /loan-management/loan-products/simulations:
+    post:
+      description: Perform loan installment simulation
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.PerformLoanSimulationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_PerformSimulationResponse'
+      tags:
+      - Loan Product Management
+  /loan-management/template-collateral/save:
+    post:
+      description: Save collateral template
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveCollateralTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectCollateralTemplateResponse'
+      tags:
+      - Collateral Template Management
+  /loan-management/template-collateral/search:
+    get:
+      description: Search collateral templates
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: code
+        type: string
+      - in: query
+        name: isActive
+        type: boolean
+      - in: query
+        name: isLiquidation
+        type: boolean
+      - in: query
+        name: isPariPassu
+        type: boolean
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchCollateralResponse'
+      tags:
+      - Collateral Template Management
+  /loan-management/template-collateral/select/{collateralId}:
+    get:
+      description: Select collateral template by id
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: collateralId
+        in: path
+        name: collateralId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectCollateralTemplateResponse'
+      tags:
+      - Collateral Template Management
+  /master-loan-product/auth:
+    post:
+      description: Authorize (accept/reject) a newly created or changes on existing
+        master loan product
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.AuthMasterLoanProductRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+      tags:
+      - Master Loan Product
+  /master-loan-product/save:
+    post:
+      description: Upserts a master loan product entity, needs to be authorized first
+        before being applied to the master table
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveMasterLoanProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveMasterLoanProductResponse'
+      tags:
+      - Master Loan Product
+  /master-loan-product/search:
+    get:
+      description: Returns a list of master loan products
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        name: name
+        type: string
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      - in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchMasterLoanProductResponse'
+      tags:
+      - Master Loan Product
+  /master-loan-product/search-auth:
+    get:
+      description: Returns a list of master loan products that needs to be authorized
+        (for both CREATE & UPDATE scenario)
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchAuthMasterLoanProductResponse'
+      tags:
+      - Master Loan Product
+  /master-loan-product/select-auth/{traceId}:
+    get:
+      description: Returns the detail of a master loan product that needs to be authorized
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: traceId
+        in: path
+        name: traceId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectAuthMasterLoanProductResponse'
+      tags:
+      - Master Loan Product
+  /master-loan-product/select/{productId}:
+    get:
+      description: Returns the detail of a master loan product
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: productId
+        in: path
+        name: productId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectMasterLoanProductResponse'
+      tags:
+      - Master Loan Product
+  /notary/save:
+    post:
+      description: Save notary master data
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_request.SaveNotaryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SaveNotaryResponse'
+      tags:
+      - Notary
+  /notary/search:
+    get:
+      description: Search notary master data
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - in: query
+        name: limit
+        type: integer
+      - in: query
+        name: name
+        type: string
+      - in: query
+        minimum: 0
+        name: offset
+        type: integer
+      - in: query
+        name: status
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestListResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SearchNotaryResponse'
+      tags:
+      - Notary
+  /notary/select/{notaryId}:
+    get:
+      description: Select notary master data by id
+      parameters:
+      - description: value injected by gateway
+        in: header
+        name: x-traceid
+        required: true
+        type: string
+      - description: client (tenant) code
+        in: header
+        name: x-client
+        required: true
+        type: string
+      - description: Internal User (U) || Customer (C)
+        in: header
+        name: x-type
+        required: true
+        type: string
+      - description: Web (W) || Android (A) || iPhone (I)
+        in: header
+        name: x-device
+        required: true
+        type: string
+      - description: timestamp in [RFC3339] format, injected by gateway
+        in: header
+        name: x-timestamp
+        required: true
+        type: string
+      - description: requester data, encoded string
+        in: header
+        name: x-authdata
+        required: true
+        type: string
+      - description: signature for anti-tempering, encoded string
+        in: header
+        name: x-signature
+        required: true
+        type: string
+      - description: notaryId
+        in: path
+        name: notaryId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.RestSingleResponse-gitlab_com_maju-group_core-banking-system_cbs-be-mod-mono_pkg_loan-management_public_web_response_SelectNotaryResponse'
+      tags:
+      - Notary
+swagger: "2.0"
